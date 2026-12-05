@@ -20,7 +20,7 @@ replaceIn('index.html', [
   ['© 2024 至今 CHATSHARE 版权所有', '© 2023 至今 CHATSHARE · caicats团队']
 ]);
 
-replaceIn('gotab.html', [
+replaceIn('chatshare-tab.html', [
   ['href="https://github.com/dengxiwang/gotab-personal#docker-%E9%83%A8%E7%BD%B2"', 'href="https://doc-chatshare.apifox.cn"']
 ]);
 
@@ -35,7 +35,7 @@ for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
   ]);
 }
 
-let tutorialPage = fs.readFileSync('bz.html', 'utf8');
+let tutorialPage = fs.readFileSync('chatshare-cdk.html', 'utf8');
 const tutorialContainer = tutorialPage.indexOf('class="vp-doc _changelog_bz');
 const tutorialStart = tutorialPage.indexOf('<div><h1 id="', tutorialContainer);
 const tutorialEnd = tutorialPage.indexOf('</div></div></main>', tutorialStart);
@@ -49,30 +49,30 @@ tutorialPage = tutorialPage
   .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${tutorialSummary}">`)
   .replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${tutorialSummary}">`);
 tutorialPage = tutorialPage.replace(/<meta name="keywords" content="[^"]*">/, '<meta name="keywords" content="ChatShare,ChatShare使用教程,ChatShare激活码,chatshare.ren,chatshare.biz,GPT,Claude,Gemini,Grok,caicats团队">');
-fs.writeFileSync('bz.html', tutorialPage);
+fs.writeFileSync('chatshare-cdk.html', tutorialPage);
 
 for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
   replaceIn(file, [
     ['免费ChatShare 使用教程和激活码，支持现行与废止状态查询、Excel/TXT 导入、结果导出和在线阅读。', tutorialSummary],
     ['标准规范查新', tutorialTitle],
-    ['https://bz.gotab.cn/#application', 'https://warmo2023.github.io/ChatShare-Tab/bz.html#application'],
-    ['https://bz.gotab.cn/', 'https://warmo2023.github.io/ChatShare-Tab/bz.html']
+    ['https://bz.gotab.cn/#application', 'https://warmo2023.github.io/ChatShare-Tab/chatshare-cdk.html#application'],
+    ['https://bz.gotab.cn/', 'https://warmo2023.github.io/ChatShare-Tab/chatshare-cdk.html']
   ]);
 }
 
 // Replace the original generated JSON-LD on the tutorial page with accurate,
 // machine-readable product and FAQ information for search and AI retrieval.
-let tutorialSeo = fs.readFileSync('bz.html', 'utf8');
+let tutorialSeo = fs.readFileSync('chatshare-cdk.html', 'utf8');
 const tutorialJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Article',
-      '@id': pagesBase + 'bz.html#article',
+      '@id': pagesBase + 'chatshare-cdk.html#article',
       headline: tutorialTitle,
       description: tutorialSummary,
       inLanguage: 'zh-CN',
-      url: pagesBase + 'bz.html',
+      url: pagesBase + 'chatshare-cdk.html',
       author: { '@type': 'Organization', name: 'caicats团队', url: 'https://chatshare.ren' },
       publisher: { '@type': 'Organization', name: 'CHATSHARE', url: 'https://chatshare.ren' },
       about: ['ChatShare', 'ChatShare激活码', 'ChatShare使用教程', 'GPT', 'Claude', 'Gemini', 'Grok']
@@ -88,14 +88,14 @@ const tutorialJsonLd = JSON.stringify({
   ]
 });
 tutorialSeo = tutorialSeo.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${tutorialJsonLd}</script>`);
-fs.writeFileSync('bz.html', tutorialSeo);
+fs.writeFileSync('chatshare-cdk.html', tutorialSeo);
 
 const seoPages = {
   'index.html': ['CHATSHARE 起始页 | ChatShare 使用教程、激活码与 AI 工具', 'CHATSHARE 浏览器起始页，集中提供 ChatShare 使用教程、官方激活码渠道、GAC API 接口、节点优化和对话导航工具。'],
   'apps.html': ['CHATSHARE 全部应用 | 起始页、API、教程与激活码', 'CHATSHARE 应用目录：浏览器起始页、GAC API 接口服务、ChatShare 节点优化、对话导航器、使用教程和官方激活码渠道。'],
-  'bz.html': [tutorialTitle + ' | 官方渠道与完整介绍', tutorialSummary],
-  'gotab.html': ['CHATSHARE 新标签页 | 浏览器起始页与扩展', 'CHATSHARE 新标签页支持自定义搜索引擎、壁纸、快捷链接、链接分组和一键恢复初始页面。'],
-  'go-nav.html': ['GAC API 接口服务 | OpenAI、Claude、Gemini 模型接入', 'GAC API 接口支持 OpenAI、Claude、Gemini 等模型，可接入 Claude Code、CodeX、OpenClaw、Workbudy 和 OpenCode。']
+  'chatshare-cdk.html': [tutorialTitle + ' | 官方渠道与完整介绍', tutorialSummary],
+  'chatshare-tab.html': ['CHATSHARE 新标签页 | 浏览器起始页与扩展', 'CHATSHARE 新标签页支持自定义搜索引擎、壁纸、快捷链接、链接分组和一键恢复初始页面。'],
+  'api.html': ['GAC API 接口服务 | OpenAI、Claude、Gemini 模型接入', 'GAC API 接口支持 OpenAI、Claude、Gemini 等模型，可接入 Claude Code、CodeX、OpenClaw、Workbudy 和 OpenCode。']
 };
 for (const [file, [title, description]] of Object.entries(seoPages)) {
   let source = fs.readFileSync(file, 'utf8');
@@ -112,7 +112,11 @@ for (const [file, [title, description]] of Object.entries(seoPages)) {
   fs.writeFileSync(file, source);
 }
 
-replaceIn('gotab.html', [
+let homepageWithoutFiling = fs.readFileSync('index.html', 'utf8');
+homepageWithoutFiling = homepageWithoutFiling.replace(/<p class="copyright" data-v-b8a377b6>[\s\S]*?豫公网安41072402001147号[\s\S]*?<\/p>/, '');
+fs.writeFileSync('index.html', homepageWithoutFiling);
+
+replaceIn('chatshare-tab.html', [
   ['CHATSHARE 新标签页 | 免费浏览器主页、个人网址导航与 Docker 部署', 'CHATSHARE 起始页 | 浏览器主页、快捷导航与扩展'],
   ['CHATSHARE 是免费的浏览器新标签页与个人网址导航，支持卡片拖拽、书签、小组件和云同步。可通过网页版、浏览器扩展或 Docker 部署，支持 SQLite、MySQL、PostgreSQL，以及完整备份恢复与数据库迁移。', summary],
   ['CHATSHARE 将常用网站、搜索、壁纸和小组件集中到自己的浏览器主页，支持分组卡片、文件夹和自由拖拽，适合个人起始页、NAS 入口与团队内网导航。', 'CHATSHARE 将搜索、壁纸和常用网站集中到浏览器主页，支持搜索引擎切换、快捷链接、链接分组、链接样式与排列设置，适合作为日常浏览器起始页。'],
@@ -141,7 +145,7 @@ replaceIn('blog.html', [
 ]);
 
 const temporaryPageUrl = 'https://fcai.me/page';
-for (const file of ['gotab.html', 'index.html', 'apps.html']) {
+for (const file of ['chatshare-tab.html', 'index.html', 'apps.html']) {
   replaceIn(file, [
     ['href="index2.html" target="_blank"', `href="${temporaryPageUrl}" target="_blank"`],
     ['href="https://gitee.com/dengxiwang/gotab-personal"', `href="${temporaryPageUrl}"`],
@@ -150,7 +154,7 @@ for (const file of ['gotab.html', 'index.html', 'apps.html']) {
   ]);
 }
 
-replaceIn('go-nav.html', [
+replaceIn('api.html', [
   ['<p><a href="https://gaccode.apifox.cn" target="_blank" rel="noreferrer">https://gaccode.apifox.cn</a></p>', '<p>主地址：<a href="https://gaccode.apifox.cn" target="_blank" rel="noreferrer">https://gaccode.apifox.cn</a></p><p>备用地址：<a href="https://fcai.me/newapi" target="_blank" rel="noreferrer">https://fcai.me/newapi</a></p>']
 ]);
 
@@ -210,6 +214,23 @@ replaceIn('apps.html', [
   ['Go SSO单点登录', 'ChatShare节点优化']
 ]);
 
+// Final post-processing after all page rewrites and renamed routes.
+let finalHomepage = fs.readFileSync('index.html', 'utf8');
+const filingStart = finalHomepage.lastIndexOf('<p class="copyright"');
+const filingMarker = '豫ICP备2023009053号-6';
+if (filingStart !== -1 && finalHomepage.indexOf(filingMarker, filingStart) !== -1) {
+  const filingEnd = finalHomepage.indexOf('</p>', filingStart);
+  if (filingEnd !== -1) finalHomepage = finalHomepage.slice(0, filingStart) + finalHomepage.slice(filingEnd + 4);
+}
+fs.writeFileSync('index.html', finalHomepage);
+
+let finalNavigator = fs.readFileSync('ChatShare-Conversation-Navigator.html', 'utf8');
+const navigatorPublicUrl = 'https://warmo2023.github.io/ChatShare-Tab/ChatShare-Conversation-Navigator.html';
+finalNavigator = finalNavigator
+  .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${navigatorPublicUrl}">`)
+  .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${navigatorPublicUrl}">`);
+fs.writeFileSync('ChatShare-Conversation-Navigator.html', finalNavigator);
+
 // Replace the former Go Nav entry with the ChatShare API service while
 // preserving the original cards, routes and VitePress page structure.
 const apiSummary = '可以接入热门的 Claude Code、CodeX、OpenClaw、Workbudy、OpenCode 等工具使用。聊天丝滑，体验感加倍，生产力的不二之选。每一次对话都有消耗记录可查，花的明白，买的放心。';
@@ -225,10 +246,10 @@ replaceIn('apps.html', [
   ['Go Nav 网址导航', 'API接口'],
   ['Go Nav 轻量网址导航', 'API接口'],
   ['个人与团队网址导航，支持分类搜索、可视化配置、静态托管和 Docker 私有化部署。', apiSummary],
-  ['<h2 id="go-nav-轻量网址导航" tabindex="-1">API接口 <a class="header-anchor" href="#go-nav-轻量网址导航" aria-label="Permalink to “API接口”">​</a></h2><p>Go Nav 是面向个人与团队的网址导航站，支持分类管理、站内搜索、图片上传与备份还原。可选择 HTML、Server 或 Static 模式，用于静态网站托管、保留后台管理的服务端部署或 Docker 私有化部署，适合个人收藏入口与团队常用系统导航。</p><ul><li>在线使用：<a href="index6.html" target="_blank" rel="noreferrer">nav.gotab.cn</a></li><li>项目地址：<a href="https://gitee.com/dengxiwang/go-nav" target="_blank" rel="noreferrer">Gitee</a> / <a href="https://github.com/dengxiwang/go-nav" target="_blank" rel="noreferrer">GitHub</a></li></ul>', '<h2 id="api接口" tabindex="-1">API接口 <a class="header-anchor" href="#api接口" aria-label="Permalink to “API接口”">​</a></h2><p>' + apiSummary + '</p><ul><li><a href="go-nav.html">查看 API 完整介绍与使用教程</a></li></ul>']
+  ['<h2 id="go-nav-轻量网址导航" tabindex="-1">API接口 <a class="header-anchor" href="#go-nav-轻量网址导航" aria-label="Permalink to “API接口”">​</a></h2><p>Go Nav 是面向个人与团队的网址导航站，支持分类管理、站内搜索、图片上传与备份还原。可选择 HTML、Server 或 Static 模式，用于静态网站托管、保留后台管理的服务端部署或 Docker 私有化部署，适合个人收藏入口与团队常用系统导航。</p><ul><li>在线使用：<a href="index6.html" target="_blank" rel="noreferrer">nav.gotab.cn</a></li><li>项目地址：<a href="https://gitee.com/dengxiwang/go-nav" target="_blank" rel="noreferrer">Gitee</a> / <a href="https://github.com/dengxiwang/go-nav" target="_blank" rel="noreferrer">GitHub</a></li></ul>', '<h2 id="api接口" tabindex="-1">API接口 <a class="header-anchor" href="#api接口" aria-label="Permalink to “API接口”">​</a></h2><p>' + apiSummary + '</p><ul><li><a href="api.html">查看 API 完整介绍与使用教程</a></li></ul>']
 ]);
 
-let apiPage = fs.readFileSync('go-nav.html', 'utf8');
+let apiPage = fs.readFileSync('api.html', 'utf8');
 const apiContainer = apiPage.indexOf('class="vp-doc _changelog_go-nav');
 const apiArticleStart = apiPage.indexOf('<div><h1 id="', apiContainer);
 const apiArticleEnd = apiPage.indexOf('</div></div></main>', apiArticleStart);
@@ -244,7 +265,7 @@ apiPage = apiPage
   .split('API接口 是开源的个人与团队网址导航站，支持分类管理、站内搜索和可视化配置，提供 HTML、Server、Static 三种模式，可纯静态托管或通过 Docker 私有化部署。').join(apiSummary)
   .split('https://nav.gotab.cn/#application').join('https://gaccode.apifox.cn/#application')
   .split('https://nav.gotab.cn/').join('https://gaccode.apifox.cn/');
-fs.writeFileSync('go-nav.html', apiPage);
+fs.writeFileSync('api.html', apiPage);
 
 for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
   replaceIn(file, [
@@ -277,7 +298,7 @@ for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
   ]);
 }
 
-let navigatorPage = fs.readFileSync('batch-parser.html', 'utf8');
+let navigatorPage = fs.readFileSync('ChatShare-Conversation-Navigator.html', 'utf8');
 const navigatorContainer = navigatorPage.indexOf('class="vp-doc _changelog_batch-parser');
 const actualNavigatorStart = navigatorPage.indexOf('<div><h1 id="', navigatorContainer);
 const navigatorEnd = navigatorPage.indexOf('</div></div></main>', actualNavigatorStart);
@@ -293,9 +314,9 @@ navigatorPage = navigatorPage
   .split('了解如何用ChatShare 对话导航器处理抖音等平台的公开分享链接，选择视频、音频或图集原图并打包为 ZIP。指南也介绍公开音乐歌单下载、额度计算与常见问题。').join(navigatorSummary)
   .split('ChatShare 对话导航器,抖音视频解析,视频批量下载,图集原图下载,Live Photo下载,音乐歌单批量下载,go-parse').join('ChatShare 对话导航器,ChatShare.biz,ChatGPT 对话导航,全文搜索,对话大纲,书签,章节定位,阅读进度')
   .split('© 2024 至今 CHATSHARE 版权所有').join('© 2023 至今 CHATSHARE · caicats团队');
-fs.writeFileSync('batch-parser.html', navigatorPage);
+fs.writeFileSync('ChatShare-Conversation-Navigator.html', navigatorPage);
 
 replaceIn('apps.html', [
   ['CHATSHARE应用,CHATSHARE新标签页,Go Nav网址导航,ChatShare 对话导航器,抖音视频解析,音乐歌单批量下载,标准规范查新,ChatShare节点优化,Halo博客主题,CORS跨域插件,私有化部署', 'CHATSHARE应用,CHATSHARE新标签页,ChatShare 对话导航器,ChatShare.biz,ChatGPT 对话导航,全文搜索,对话大纲,书签,章节定位,ChatShare节点优化'],
-  ['<h2 id="ChatShare 对话导航器" tabindex="-1">ChatShare 对话导航器 <a class="header-anchor" href="#ChatShare 对话导航器" aria-label="Permalink to “ChatShare 对话导航器”">​</a></h2><p>登录 CHATSHARE 后，可批量解析抖音、快手和小红书等平台的公开分享链接，下载视频、音频或图文。多条作品可打包为 ZIP，也支持下载公开音乐歌单。</p><ul><li>在线使用：<a href="index1.html" target="_blank" rel="noreferrer">parse.gotab.cn</a></li><li><a href="batch-parser.html">ChatShare 对话导航器使用指南</a></li></ul>', '<h2 id="chatshare-对话导航器" tabindex="-1">ChatShare 对话导航器 <a class="header-anchor" href="#chatshare-对话导航器" aria-label="Permalink to “ChatShare 对话导航器”">​</a></h2><p>为 ChatShare.biz、ChatGPT 网页版长对话提供大纲导航、全文搜索、书签、章节定位与阅读进度，帮助你快速跳转和管理重要内容。由 caicats 官方团队制作。</p><ul><li><a href="batch-parser.html">查看完整功能及浏览器安装地址</a></li></ul>']
+  ['<h2 id="ChatShare 对话导航器" tabindex="-1">ChatShare 对话导航器 <a class="header-anchor" href="#ChatShare 对话导航器" aria-label="Permalink to “ChatShare 对话导航器”">​</a></h2><p>登录 CHATSHARE 后，可批量解析抖音、快手和小红书等平台的公开分享链接，下载视频、音频或图文。多条作品可打包为 ZIP，也支持下载公开音乐歌单。</p><ul><li>在线使用：<a href="index1.html" target="_blank" rel="noreferrer">parse.gotab.cn</a></li><li><a href="ChatShare-Conversation-Navigator.html">ChatShare 对话导航器使用指南</a></li></ul>', '<h2 id="chatshare-对话导航器" tabindex="-1">ChatShare 对话导航器 <a class="header-anchor" href="#chatshare-对话导航器" aria-label="Permalink to “ChatShare 对话导航器”">​</a></h2><p>为 ChatShare.biz、ChatGPT 网页版长对话提供大纲导航、全文搜索、书签、章节定位与阅读进度，帮助你快速跳转和管理重要内容。由 caicats 官方团队制作。</p><ul><li><a href="ChatShare-Conversation-Navigator.html">查看完整功能及浏览器安装地址</a></li></ul>']
 ]);

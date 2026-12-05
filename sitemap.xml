@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://warmo2023.github.io/ChatShare-Tab/</loc><priority>1.0</priority></url>
   <url><loc>https://warmo2023.github.io/ChatShare-Tab/apps.html</loc><priority>0.9</priority></url>
-  <url><loc>https://warmo2023.github.io/ChatShare-Tab/gotab.html</loc><priority>0.9</priority></url>
-  <url><loc>https://warmo2023.github.io/ChatShare-Tab/bz.html</loc><priority>0.9</priority></url>
-  <url><loc>https://warmo2023.github.io/ChatShare-Tab/go-nav.html</loc><priority>0.8</priority></url>
+  <url><loc>https://warmo2023.github.io/ChatShare-Tab/chatshare-tab.html</loc><priority>0.9</priority></url>
+  <url><loc>https://warmo2023.github.io/ChatShare-Tab/chatshare-cdk.html</loc><priority>0.9</priority></url>
+  <url><loc>https://warmo2023.github.io/ChatShare-Tab/api.html</loc><priority>0.8</priority></url>
   <url><loc>https://warmo2023.github.io/ChatShare-Tab/go-sso.html</loc><priority>0.8</priority></url>
-  <url><loc>https://warmo2023.github.io/ChatShare-Tab/batch-parser.html</loc><priority>0.8</priority></url>
+  <url><loc>https://warmo2023.github.io/ChatShare-Tab/ChatShare-Conversation-Navigator.html</loc><priority>0.8</priority></url>
   <url><loc>https://warmo2023.github.io/ChatShare-Tab/aboutUs.html</loc><priority>0.6</priority></url>
   <url><loc>https://warmo2023.github.io/ChatShare-Tab/privacy.html</loc><priority>0.5</priority></url>
 </urlset>
