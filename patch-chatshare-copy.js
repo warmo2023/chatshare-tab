@@ -26,7 +26,7 @@ replaceIn('chatshare-tab.html', [
 
 const tutorialTitle = 'ChatShare 使用教程和激活码';
 const tutorialSummary = 'ChatShare 使用教程和 ChatShare 激活码官方获取渠道。';
-const pagesBase = 'https://warmo2023.github.io/ChatShare-Tab/';
+const pagesBase = 'https://warmo2023.github.io/chatshare-tab/';
 for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
   replaceIn(file, [
     ['标准规范批量查新', tutorialTitle],
@@ -55,8 +55,8 @@ for (const file of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
   replaceIn(file, [
     ['免费ChatShare 使用教程和激活码，支持现行与废止状态查询、Excel/TXT 导入、结果导出和在线阅读。', tutorialSummary],
     ['标准规范查新', tutorialTitle],
-    ['https://bz.gotab.cn/#application', 'https://warmo2023.github.io/ChatShare-Tab/chatshare-cdk.html#application'],
-    ['https://bz.gotab.cn/', 'https://warmo2023.github.io/ChatShare-Tab/chatshare-cdk.html']
+    ['https://bz.gotab.cn/#application', 'https://warmo2023.github.io/chatshare-tab/chatshare-cdk.html#application'],
+    ['https://bz.gotab.cn/', 'https://warmo2023.github.io/chatshare-tab/chatshare-cdk.html']
   ]);
 }
 
@@ -225,7 +225,7 @@ if (filingStart !== -1 && finalHomepage.indexOf(filingMarker, filingStart) !== -
 fs.writeFileSync('index.html', finalHomepage);
 
 let finalNavigator = fs.readFileSync('ChatShare-Conversation-Navigator.html', 'utf8');
-const navigatorPublicUrl = 'https://warmo2023.github.io/ChatShare-Tab/ChatShare-Conversation-Navigator.html';
+const navigatorPublicUrl = 'https://warmo2023.github.io/chatshare-tab/ChatShare-Conversation-Navigator.html';
 finalNavigator = finalNavigator
   .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${navigatorPublicUrl}">`)
   .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${navigatorPublicUrl}">`);
